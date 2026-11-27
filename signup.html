@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4ebd9">
+  <meta name="description" content="Sign up for weekly Dungeons & Dragons sessions with ON DMs.">
+  <title>Sign Up | ON DMs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4ebd9;
+      --ink: #2c1e16;
+      --rust: #8b3a22;
+      --gold: #c89d5c;
+      --line: rgba(194, 184, 168, .7);
+      --content-width: 70rem;
+      --paper-texture: url("https://static.wixstatic.com/media/a1ee96_01a72ab52cc34f6b90029938c1a03c3e~mv2.png");
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(rgba(244, 235, 217, .14), rgba(244, 235, 217, .14)),
+        var(--paper-texture);
+      background-position: center, center;
+      background-repeat: no-repeat, repeat-y;
+      background-size: 100% 100%, 2416px 1590px;
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.65;
+    }
+
+    h1, h2 { font-family: "Cinzel", Georgia, serif; }
+
+    h1, h2, p { margin-top: 0; }
+
+    .content {
+      width: min(var(--content-width), calc(100% - 3rem));
+      margin-inline: auto;
+    }
+
+    .signup-page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .header {
+      padding: clamp(2.5rem, 6vw, 4.5rem) 0 1.5rem;
+      text-align: center;
+    }
+
+    .header-kicker {
+      margin-bottom: .35rem;
+      color: var(--rust);
+      font-family: "Cinzel", Georgia, serif;
+      font-size: clamp(.95rem, 2vw, 1.15rem);
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .header h1 {
+      margin-bottom: .25rem;
+      font-size: clamp(2.5rem, 7vw, 5.5rem);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+
+    .header-subtitle {
+      margin: 0;
+      font-family: "Cinzel", Georgia, serif;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      font-weight: 600;
+    }
+
+    .form-section {
+      display: grid;
+      align-content: start;
+      padding: 1.5rem 0 clamp(4rem, 8vw, 7rem);
+    }
+
+    .lookup-panel,
+    .student-panel,
+    .interest-panel {
+      width: min(100%, 48rem);
+      margin-inline: auto;
+      padding: clamp(1.25rem, 4vw, 2.5rem);
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      background: rgba(244, 235, 217, .72);
+      box-shadow: 0 .75rem 2rem rgba(44, 30, 22, .08);
+    }
+
+    .lookup-panel { width: min(100%, 38rem); }
+
+    .lookup-panel h2,
+    .student-panel h2,
+    .interest-panel h2 {
+      margin-bottom: .6rem;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      line-height: 1.25;
+    }
+
+    .interest-intro {
+      min-height: 0;
+      margin-bottom: 1.5rem;
+      color: var(--ink);
+    }
+
+    .interest-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .field-wide { grid-column: 1 / -1; }
+
+    .choice-group {
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .choice-group legend {
+      margin-bottom: .45rem;
+      font-size: .95rem;
+      font-weight: 600;
+    }
+
+    .choice-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+    }
+
+    .choice-button {
+      min-height: 2.75rem;
+      padding: .55rem 1rem;
+      border: 1px solid #c2b8a8;
+      border-radius: 999px;
+      color: var(--ink);
+      background: rgba(255, 252, 245, .88);
+      cursor: pointer;
+      font: 600 .95rem "DM Sans", sans-serif;
+      transition: color .18s ease, background-color .18s ease, border-color .18s ease;
+    }
+
+    .choice-button:hover { border-color: var(--rust); }
+
+    .choice-button[aria-pressed="true"] {
+      border-color: var(--rust);
+      color: var(--paper);
+      background: var(--rust);
+    }
+
+    label {
+      display: block;
+      margin-bottom: .4rem;
+      font-size: .95rem;
+      font-weight: 600;
+    }
+
+    input, textarea {
+      width: 100%;
+      min-height: 3rem;
+      padding: .75rem .85rem;
+      border: 1px solid #c2b8a8;
+      border-radius: .35rem;
+      color: var(--ink);
+      background: rgba(255, 252, 245, .88);
+      font: 400 1rem "DM Sans", sans-serif;
+    }
+
+    textarea {
+      min-height: 7rem;
+      resize: vertical;
+    }
+
+    input:focus-visible, textarea:focus-visible,
+    .choice-button:focus-visible,
+    .submit-button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .submit-button {
+      width: 100%;
+      min-height: 3.2rem;
+      border: 0;
+      border-radius: .35rem;
+      color: var(--paper);
+      background: var(--rust);
+      cursor: pointer;
+      font: 700 1rem "DM Sans", sans-serif;
+      transition: background-color .18s ease, transform .18s ease;
+    }
+
+    .submit-button:hover:not(:disabled) {
+      background: #6f2c19;
+      transform: translateY(-1px);
+    }
+
+    .submit-button:disabled { cursor: wait; opacity: .7; }
+
+    .form-status {
+      min-height: 1.5rem;
+      margin: .85rem 0 0;
+      color: var(--ink);
+      font-size: .95rem;
+      text-align: center;
+    }
+
+    .form-status[data-state="success"] { color: #355a3b; }
+    .form-status[data-state="error"] { color: #8b2f20; }
+
+    .footer {
+      padding-block: 2.5rem;
+      border-top: 1px solid var(--line);
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .footer-name {
+      margin-bottom: .3rem;
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .footer p { margin-bottom: .35rem; }
+
+    .footer a {
+      color: inherit;
+      text-underline-offset: .15em;
+    }
+
+    .copyright { margin-top: 1rem; font-size: .9rem; }
+
+    @media (max-width: 700px) {
+      .content { width: min(var(--content-width), calc(100% - 2rem)); }
+      .header { padding-top: 3rem; }
+      .form-section { padding-top: .75rem; }
+    }
+
+    @media (max-width: 520px) {
+      .interest-fields { grid-template-columns: 1fr; }
+      .field-wide { grid-column: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+
+    .lookup-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .75rem;
+      align-items: end;
+    }
+
+    .lookup-form .submit-button { width: auto; min-width: 8rem; }
+
+    .lookup-status,
+    .student-status {
+      min-height: 1.5rem;
+      margin: .85rem 0 0;
+      font-size: .95rem;
+    }
+
+    .student-panel {
+      width: min(100%, 38rem);
+    }
+
+    .class-list {
+      display: grid;
+      gap: .75rem;
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .class-list li {
+      display: flex;
+      min-height: 4.75rem;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: .65rem;
+      background: rgba(255, 252, 245, .55);
+      box-shadow: 0 .35rem 1rem rgba(44, 30, 22, .05);
+    }
+
+    .class-list li.class-card-registered {
+      border-color: rgba(53, 90, 59, .35);
+      background: rgba(53, 90, 59, .07);
+    }
+
+    .class-list li.class-card-full {
+      opacity: .65;
+    }
+
+    .class-choice {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+      align-items: center;
+      gap: .75rem;
+      cursor: pointer;
+    }
+
+    .class-choice:has(input:checked) {
+      color: var(--rust);
+    }
+
+    .class-choice input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .class-list li:has(.class-choice input:checked) {
+      border-color: var(--rust);
+      background: rgba(139, 58, 34, .08);
+      box-shadow: 0 0 0 3px rgba(139, 58, 34, .12), 0 .35rem 1rem rgba(44, 30, 22, .08);
+    }
+
+    .class-list li:has(.class-choice input:focus-visible) {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .class-choice:has(input:checked) input {
+      box-shadow: none;
+    }
+
+    .class-spots {
+      margin-left: auto;
+      color: var(--rust);
+      font-size: .9rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .class-choice:has(input:disabled) {
+      cursor: not-allowed;
+      opacity: .65;
+    }
+
+    .class-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .signup-classes-button {
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    .venmo-button {
+      display: flex;
+      width: 100%;
+      min-height: 3.2rem;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1rem;
+      border: 0;
+      border-radius: .35rem;
+      color: var(--paper);
+      background: var(--rust);
+      text-align: center;
+      text-decoration: none;
+      font: 700 1rem "DM Sans", sans-serif;
+      transition: background-color .18s ease, transform .18s ease;
+    }
+
+    .venmo-button:hover {
+      background: #6f2c19;
+      transform: translateY(-1px);
+    }
+
+    .no-venmo-link {
+      display: block;
+      margin-top: .85rem;
+      color: var(--ink);
+      text-align: center;
+      text-underline-offset: .15em;
+    }
+  </style>
+</head>
+<body>
+  <main class="signup-page">
+    <header class="header">
+      <div class="content">
+        <p class="header-kicker">ON DMs</p>
+        <h1>Join a Session</h1>
+        <p class="header-subtitle">Weekly D&amp;D · Ages 11–15</p>
+      </div>
+    </header>
+
+    <section class="form-section" aria-label="Student signup">
+      <div class="content">
+        <div class="lookup-panel" id="lookup-panel">
+          <h2>Find Your Classes</h2>
+          <form class="lookup-form" id="email-lookup" autocomplete="on">
+            <div>
+              <label for="lookup-email">Email <span aria-hidden="true">*</span></label>
+              <input id="lookup-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            </div>
+            <button class="submit-button" type="submit">Continue</button>
+          </form>
+          <p class="lookup-status" id="lookup-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="student-panel" id="student-panel" hidden>
+          <h2 id="student-title">Your Classes</h2>
+          <ul class="class-list" id="class-list"></ul>
+          <div class="class-total">
+            <span>Selected total</span>
+            <span id="class-total">$0</span>
+          </div>
+          <button class="submit-button signup-classes-button" id="signup-classes-button" type="button" disabled>Sign up for selected classes</button>
+          <p class="student-status" id="student-status" role="status" aria-live="polite"></p>
+          <div class="venmo-panel" id="venmo-panel" hidden>
+            <a class="venmo-button" id="venmo-link" href="#" target="_blank" rel="noopener noreferrer">Pay with Venmo</a>
+            <a class="no-venmo-link" href="mailto:on@ondms.xyz?subject=I%20don't%20have%20Venmo">Don't have Venmo? Let me know</a>
+          </div>
+        </div>
+
+        <div class="interest-panel" id="registration-panel" hidden>
+          <h2 id="interest-title">Student Registration</h2>
+          <p class="interest-intro">Tell us where and when this student would like to join.</p>
+          <form id="interest-signup" action="https://script.google.com/macros/s/AKfycbylmCgVWl8fwg6wJNHL4RdUERgp5LyM7myZUL_ku89hJXAo4Xto3hORl-6e6W4w3fXJ9A/exec" method="post" autocomplete="on">
+            <div class="interest-fields">
+              <div>
+                <label for="parent-name">Parent name <span aria-hidden="true">*</span></label>
+                <input id="parent-name" name="parentName" type="text" autocomplete="name" maxlength="120" required>
+              </div>
+              <div>
+                <label for="student-name">Student name <span aria-hidden="true">*</span></label>
+                <input id="student-name" name="studentName" type="text" autocomplete="off" maxlength="120" required>
+              </div>
+              <div class="field-wide">
+                <label for="email">Email <span aria-hidden="true">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+              </div>
+              <fieldset class="choice-group field-wide" data-choice-name="availabilityDays">
+                <legend>Days/times that work for you (If none work, still submit, so I can update you if anything changes!)</legend>
+                <div class="choice-buttons">
+                  <button class="choice-button" type="button" aria-pressed="false" data-choice-value="Mon">Mon</button>
+                  <button class="choice-button" type="button" aria-pressed="false" data-choice-value="Wed">Wed</button>
+                  <button class="choice-button" type="button" aria-pressed="false" data-choice-value="Thu">Thu</button>
+                </div>
+                <input type="hidden" name="availabilityDays" value="">
+              </fieldset>
+              <fieldset class="choice-group field-wide" data-choice-name="preferredTimes">
+                <legend>Preferred time</legend>
+                <div class="choice-buttons">
+                  <button class="choice-button" type="button" aria-pressed="false" data-choice-value="3:30-5:30">3:30–5:30</button>
+                  <button class="choice-button" type="button" aria-pressed="false" data-choice-value="4-6">4–6</button>
+                </div>
+                <input type="hidden" name="preferredTimes" value="">
+              </fieldset>
+              <div class="field-wide">
+                <label for="note">Other notes</label>
+                <textarea id="note" name="note" maxlength="2000" placeholder="Optional"></textarea>
+              </div>
+              <div class="field-wide">
+                <button class="submit-button" type="submit">Submit registration</button>
+              </div>
+            </div>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="content">
+        <p class="footer-name">ON DMs</p>
+        <p>Email: <a href="mailto:on@ondms.xyz">on@ondms.xyz</a></p>
+        <p class="copyright">© 2026 ON DMs After School Program.</p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbylmCgVWl8fwg6wJNHL4RdUERgp5LyM7myZUL_ku89hJXAo4Xto3hORl-6e6W4w3fXJ9A/exec';
+
+    const lookupForm = document.getElementById('email-lookup');
+    const lookupPanel = document.getElementById('lookup-panel');
+    const lookupStatus = document.getElementById('lookup-status');
+    const lookupButton = lookupForm.querySelector('button[type="submit"]');
+    const studentPanel = document.getElementById('student-panel');
+    const studentTitle = document.getElementById('student-title');
+    const classList = document.getElementById('class-list');
+    const classTotal = document.getElementById('class-total');
+    const signupClassesButton = document.getElementById('signup-classes-button');
+    const studentStatus = document.getElementById('student-status');
+    const registrationPanel = document.getElementById('registration-panel');
+    const venmoPanel = document.getElementById('venmo-panel');
+    const venmoLink = document.getElementById('venmo-link');
+
+    let lookupEmail = '';
+
+    function updateClassTotal() {
+      const selectedCount = classList.querySelectorAll('input[type="checkbox"]:checked').length;
+      classTotal.textContent = `$${selectedCount * 30}`;
+      signupClassesButton.disabled = selectedCount === 0;
+    }
+
+    lookupForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!lookupForm.reportValidity()) return;
+
+      lookupEmail = document.getElementById('lookup-email').value.trim();
+      lookupButton.disabled = true;
+      lookupButton.textContent = 'Looking up…';
+      lookupStatus.textContent = '';
+
+      try {
+        const body = new URLSearchParams({
+          action: 'lookup',
+          email: lookupEmail
+        });
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 15000);
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          body,
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
+        if (!response.ok) throw new Error('Lookup request failed');
+
+        const result = await response.json();
+
+        if (result.success && result.found && result.student) {
+          lookupPanel.hidden = true;
+          studentPanel.hidden = false;
+          studentTitle.textContent = `${result.student.name}'s Classes`;
+          classList.replaceChildren();
+
+          (result.student.classes || []).forEach((item) => {
+            const li = document.createElement('li');
+
+            if (item.registered) {
+              const date = document.createElement('span');
+              const status = document.createElement('span');
+              date.textContent = String(item.date);
+              status.textContent = 'Registered';
+              status.className = 'class-status';
+              li.append(date, status);
+              li.classList.add('class-card-registered');
+            } else {
+              const label = document.createElement('label');
+              const checkbox = document.createElement('input');
+              const date = document.createElement('span');
+              const spots = document.createElement('span');
+
+              const spotsRemaining = Number.isFinite(Number(item.spotsRemaining))
+                ? Number(item.spotsRemaining)
+                : null;
+
+              label.className = 'class-choice';
+              checkbox.type = 'checkbox';
+              checkbox.value = String(item.date);
+
+              if (spotsRemaining !== null && spotsRemaining <= 0) {
+                checkbox.disabled = true;
+                li.classList.add('class-card-full');
+              }
+
+              checkbox.addEventListener('change', updateClassTotal);
+              date.textContent = String(item.date);
+              spots.className = 'class-spots';
+              spots.textContent = spotsRemaining === null
+                ? 'Spots available'
+                : `${spotsRemaining} ${spotsRemaining === 1 ? 'spot' : 'spots'} available`;
+
+              label.append(checkbox, date, spots);
+              li.append(label);
+            }
+
+            classList.append(li);
+          });
+
+          updateClassTotal();
+          return;
+        }
+
+        lookupPanel.hidden = true;
+        studentPanel.hidden = true;
+        registrationPanel.hidden = false;
+        document.getElementById('email').value = lookupEmail;
+      } catch (error) {
+        lookupStatus.textContent = 'We couldn’t complete the lookup. Please try again.';
+      } finally {
+        lookupButton.disabled = false;
+        lookupButton.textContent = 'Continue';
+      }
+    });
+
+    signupClassesButton.addEventListener('click', async () => {
+      const classNames = [...classList.querySelectorAll('input[type="checkbox"]:checked')]
+        .map((checkbox) => checkbox.value);
+
+      if (classNames.length === 0) return;
+
+      signupClassesButton.disabled = true;
+      signupClassesButton.textContent = 'Signing up…';
+      studentStatus.textContent = '';
+
+      try {
+        const body = new URLSearchParams({
+          action: 'signup',
+          email: lookupEmail,
+          classNames: JSON.stringify(classNames)
+        });
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 15000);
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          body,
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
+        if (!response.ok) throw new Error(`Signup request failed (${response.status})`);
+
+        let result;
+        try {
+          result = await response.json();
+        } catch (parseError) {
+          throw new Error('The signup response was not valid JSON');
+        }
+
+        if (!result.success) throw new Error(result.error || 'Signup failed');
+
+        const messages = [];
+
+        (result.results || []).forEach((classResult) => {
+          const checkbox = [...classList.querySelectorAll('input[type="checkbox"]')]
+            .find((item) => item.value === classResult.className);
+
+          if (!checkbox) return;
+
+          if (classResult.success) {
+            const li = checkbox.closest('li');
+            li.replaceChildren();
+
+            const date = document.createElement('span');
+            const status = document.createElement('span');
+            date.textContent = classResult.className;
+            status.textContent = 'Registered';
+            status.className = 'class-status';
+            li.append(date, status);
+            li.classList.add('class-card-registered');
+          } else {
+            messages.push(`${classResult.className}: ${classResult.error || 'Could not sign up'}`);
+            checkbox.checked = false;
+          }
+        });
+
+        updateClassTotal();
+
+        const successfulClasses = (result.results || [])
+          .filter((classResult) => classResult.success)
+          .map((classResult) => classResult.className);
+
+        if (successfulClasses.length > 0) {
+          const amount = successfulClasses.length * 30;
+          const classCountLabel = `${successfulClasses.length} ${successfulClasses.length === 1 ? 'class' : 'classes'}`;
+          const note = `${classCountLabel}: ${successfulClasses.join(', ')}`;
+          const venmoUrl = `https://venmo.com/ONRad?txn=pay&amount=${amount.toFixed(2)}&note=${encodeURIComponent(note).replace(/%20/g, '+')}`;
+
+          venmoLink.href = venmoUrl;
+          venmoPanel.hidden = false;
+        } else {
+          venmoPanel.hidden = true;
+        }
+
+        studentStatus.textContent = messages.length
+          ? messages.join(' · ')
+          : `Your spots are reserved — Total $${(successfulClasses.length * 30).toFixed(2)}`;
+      } catch (error) {
+        console.error('Class signup failed:', error);
+        venmoPanel.hidden = true;
+        studentStatus.textContent = error.name === 'AbortError'
+          ? 'The signup request timed out. Please try again.'
+          : `Signup failed: ${error.message}`;
+      } finally {
+        signupClassesButton.textContent = 'Sign up for selected classes';
+        updateClassTotal();
+      }
+    });
+
+    const form = document.getElementById('interest-signup');
+    const status = document.getElementById('form-status');
+    const submitButton = form.querySelector('button[type="submit"]');
+
+    document.querySelectorAll('.choice-group').forEach((group) => {
+      const selectedValues = new Set();
+      const hiddenInput = group.querySelector('input[type="hidden"]');
+
+      group.querySelectorAll('.choice-button').forEach((button) => {
+        button.addEventListener('click', () => {
+          const value = button.dataset.choiceValue;
+          const isSelected = selectedValues.has(value);
+
+          if (isSelected) {
+            selectedValues.delete(value);
+          } else {
+            selectedValues.add(value);
+          }
+
+          button.setAttribute('aria-pressed', String(!isSelected));
+          hiddenInput.value = [...selectedValues].join(', ');
+        });
+      });
+    });
+
+    form.addEventListener('reset', () => {
+      document.querySelectorAll('.choice-group').forEach((group) => {
+        group.querySelectorAll('.choice-button').forEach((button) => {
+          button.setAttribute('aria-pressed', 'false');
+        });
+        group.querySelector('input[type="hidden"]').value = '';
+      });
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending…';
+      status.textContent = '';
+      status.dataset.state = '';
+
+      try {
+        const body = new URLSearchParams(new FormData(form));
+        await fetch(form.action, {
+          method: 'POST',
+          mode: 'no-cors',
+          body
+        });
+        form.reset();
+        status.dataset.state = 'success';
+        status.textContent = 'Thanks! I’ll be in touch soon!';
+      } catch (error) {
+        status.dataset.state = 'error';
+        status.textContent = 'We couldn’t send your form. Please check your connection and try again.';
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Submit registration';
+      }
+    });
+  </script>
+</body>
+</html>
