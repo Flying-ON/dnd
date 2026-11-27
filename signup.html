@@ -456,8 +456,8 @@
 
         <div class="interest-panel" id="registration-panel" hidden>
           <h2 id="interest-title">Student Registration</h2>
-          <p class="interest-intro">Tell us where and when this student would like to join.</p>
-          <form id="interest-signup" action="https://script.google.com/macros/s/AKfycbylmCgVWl8fwg6wJNHL4RdUERgp5LyM7myZUL_ku89hJXAo4Xto3hORl-6e6W4w3fXJ9A/exec" method="post" autocomplete="on">
+          <p class="interest-intro">Enter your information to register for classes.</p>
+          <form id="interest-signup" action="https://script.google.com/macros/s/AKfycbxo-7ol_qAlGgyohQB5nVjLtG2nyfW-TWgQFPToFrGCA7LO548-NLOspdu4tZKVUU0mUw/exec" method="post" autocomplete="on">
             <div class="interest-fields">
               <div>
                 <label for="parent-name">Parent name <span aria-hidden="true">*</span></label>
@@ -467,30 +467,31 @@
                 <label for="student-name">Student name <span aria-hidden="true">*</span></label>
                 <input id="student-name" name="studentName" type="text" autocomplete="off" maxlength="120" required>
               </div>
-              <div class="field-wide">
+              <div>
                 <label for="email">Email <span aria-hidden="true">*</span></label>
                 <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
               </div>
-              <fieldset class="choice-group field-wide" data-choice-name="availabilityDays">
-                <legend>Days/times that work for you (If none work, still submit, so I can update you if anything changes!)</legend>
-                <div class="choice-buttons">
-                  <button class="choice-button" type="button" aria-pressed="false" data-choice-value="Mon">Mon</button>
-                  <button class="choice-button" type="button" aria-pressed="false" data-choice-value="Wed">Wed</button>
-                  <button class="choice-button" type="button" aria-pressed="false" data-choice-value="Thu">Thu</button>
-                </div>
-                <input type="hidden" name="availabilityDays" value="">
-              </fieldset>
-              <fieldset class="choice-group field-wide" data-choice-name="preferredTimes">
-                <legend>Preferred time</legend>
-                <div class="choice-buttons">
-                  <button class="choice-button" type="button" aria-pressed="false" data-choice-value="3:30-5:30">3:30–5:30</button>
-                  <button class="choice-button" type="button" aria-pressed="false" data-choice-value="4-6">4–6</button>
-                </div>
-                <input type="hidden" name="preferredTimes" value="">
-              </fieldset>
+              <div>
+                <label for="phone">Phone <span aria-hidden="true">*</span></label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required>
+              </div>
+              <div>
+                <label for="secondary-contact-name">Secondary contact name <span aria-hidden="true">*</span></label>
+                <input id="secondary-contact-name" name="secondaryContactName" type="text" maxlength="120" required>
+              </div>
+              <div>
+                <label for="secondary-contact-phone">Secondary contact phone <span aria-hidden="true">*</span></label>
+                <input id="secondary-contact-phone" name="secondaryContactPhone" type="tel" maxlength="40" required>
+              </div>
               <div class="field-wide">
-                <label for="note">Other notes</label>
-                <textarea id="note" name="note" maxlength="2000" placeholder="Optional"></textarea>
+                <label for="allergies">Allergies <span aria-hidden="true">*</span></label>
+                <input id="allergies" name="allergies" type="text" maxlength="500" placeholder="None">
+              </div>
+              <div class="field-wide">
+                <label class="waiver-label" for="waiver">
+                  <input id="waiver" name="waiver" type="checkbox" value="yes" required>
+                  I agree to the participation waiver <span aria-hidden="true">*</span>
+                </label>
               </div>
               <div class="field-wide">
                 <button class="submit-button" type="submit">Submit registration</button>
@@ -512,7 +513,7 @@
   </main>
 
   <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbylmCgVWl8fwg6wJNHL4RdUERgp5LyM7myZUL_ku89hJXAo4Xto3hORl-6e6W4w3fXJ9A/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxo-7ol_qAlGgyohQB5nVjLtG2nyfW-TWgQFPToFrGCA7LO548-NLOspdu4tZKVUU0mUw/exec';
 
     const lookupForm = document.getElementById('email-lookup');
     const lookupPanel = document.getElementById('lookup-panel');
@@ -767,15 +768,37 @@
       status.dataset.state = '';
 
       try {
-        const body = new URLSearchParams(new FormData(form));
-        await fetch(form.action, {
+        const body = new URLSearchParams({
+          action: 'newStudent',
+          studentName: document.getElementById('student-name').value.trim(),
+          parentName: document.getElementById('parent-name').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          secondaryContactName: document.getElementById('secondary-contact-name').value.trim(),
+          secondaryContactPhone: document.getElementById('secondary-contact-phone').value.trim(),
+          allergies: document.getElementById('allergies').value.trim(),
+          waiver: document.getElementById('waiver').checked ? 'yes' : ''
+        });
+
+        const response = await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
-          mode: 'no-cors',
           body
         });
+
+        if (!response.ok) throw new Error('Registration request failed');
+
+        const result = await response.json();
+        if (!result.success) throw new Error(result.error || 'Registration failed');
+
         form.reset();
+        registrationPanel.hidden = true;
         status.dataset.state = 'success';
         status.textContent = 'Thanks! I’ll be in touch soon!';
+
+        lookupForm.dispatchEvent(new SubmitEvent('submit', {
+          cancelable: true,
+          bubbles: true
+        }));
       } catch (error) {
         status.dataset.state = 'error';
         status.textContent = 'We couldn’t send your form. Please check your connection and try again.';
