@@ -287,6 +287,14 @@
       font-size: .95rem;
     }
 
+    .lookup-status.is-returning-user {
+      margin-block: 1.5rem;
+      font-size: clamp(1.25rem, 3vw, 1.7rem);
+      font-weight: 700;
+      line-height: 1.4;
+      text-align: center;
+    }
+
     .student-panel {
       width: min(100%, 38rem);
     }
@@ -323,11 +331,15 @@
 
     .class-choice {
       display: flex;
+      width: 100%;
+      min-height: 4.75rem;
+      padding: 1rem;
       flex: 1;
-      min-width: 0;
-      align-items: center;
-      gap: .75rem;
-      cursor: pointer;
+    }
+
+    .class-list li:has(.class-choice) {
+      padding: 0;
+      overflow: hidden;
     }
 
     .class-choice:has(input:checked) {
@@ -484,6 +496,59 @@
       height: auto;
       margin: 0;
     }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .verification-digits {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      width: min(100%, 22rem);
+      gap: .55rem;
+      margin-top: .5rem;
+    }
+
+    .verification-digit {
+      min-width: 0;
+      min-height: 3.5rem;
+      padding: .4rem;
+      border: 1px solid #c2b8a8;
+      border-radius: .45rem;
+      color: var(--ink);
+      background: rgba(255, 252, 245, .88);
+      font: 700 1.5rem "DM Sans", sans-serif;
+      text-align: center;
+    }
+
+    .verification-digit:focus {
+      border-color: var(--rust);
+      outline: 3px solid rgba(200, 157, 92, .55);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 420px) {
+      .verification-digits { gap: .35rem; }
+      .verification-digit { min-height: 3rem; }
+    }
+
+    .class-details {
+      display: grid;
+      gap: .1rem;
+      min-width: 0;
+    }
+
+    .class-name {
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .class-date {
+      color: var(--ink);
+      font-size: .92rem;
+      font-weight: 400;
+      line-height: 1.4;
+    }
   </style>
 </head>
 <body>
@@ -514,9 +579,17 @@
           </label>
 
           <form class="lookup-form" id="code-verification" autocomplete="off" hidden>
-            <div>
-              <label for="verification-code">Verification code <span aria-hidden="true">*</span></label>
-              <input id="verification-code" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+            <div class="field-wide">
+              <label for="verification-digit-1">Verification code <span aria-hidden="true">*</span></label>
+              <div class="verification-digits" role="group" aria-label="6-digit verification code">
+                <input class="verification-digit" id="verification-digit-1" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" required>
+                <input class="verification-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Digit 2" required>
+                <input class="verification-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Digit 3" required>
+                <input class="verification-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Digit 4" required>
+                <input class="verification-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Digit 5" required>
+                <input class="verification-digit" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Digit 6" required>
+              </div>
+              <input id="verification-code" name="code" type="hidden" value="">
             </div>
             <button class="submit-button" type="submit">Verify</button>
           </form>
@@ -543,7 +616,7 @@
         <div class="interest-panel" id="registration-panel" hidden>
           <h2 id="interest-title">Student Registration</h2>
           <p class="interest-intro">Enter your information to register for classes.</p>
-          <form id="interest-signup" action="https://script.google.com/macros/s/AKfycbxPjdRBYmpYFdEt1x28v5Pdr2sIWr6PwX5na6IvInPeVVjS1JCwKU-tq-hnetTFz9JkrQ/exec" method="post" autocomplete="on">
+          <form id="interest-signup" action="https://script.google.com/macros/s/AKfycbxw8tM9Y2t3lp_qDq-InbLo76fz0rQJhCNK8aIbtfGNSJXg0qc1p0s0L9YB8w_GKM-wpg/exec" method="post" autocomplete="on">
             <div class="interest-fields">
               <div>
                 <label for="parent-name">Parent name <span aria-hidden="true">*</span></label>
@@ -603,7 +676,7 @@
   </main>
 
   <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxPjdRBYmpYFdEt1x28v5Pdr2sIWr6PwX5na6IvInPeVVjS1JCwKU-tq-hnetTFz9JkrQ/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxw8tM9Y2t3lp_qDq-InbLo76fz0rQJhCNK8aIbtfGNSJXg0qc1p0s0L9YB8w_GKM-wpg/exec';
 
     const lookupForm = document.getElementById('email-lookup');
     const lookupPanel = document.getElementById('lookup-panel');
@@ -621,6 +694,7 @@
 
     const codeVerification = document.getElementById('code-verification');
     const verificationCode = document.getElementById('verification-code');
+    const verificationDigits = [...document.querySelectorAll('.verification-digit')];
     const resendCode = document.getElementById('resend-code');
     const verificationTitle = document.getElementById('verification-title');
     const rememberDevice = document.getElementById('remember-device');
@@ -666,6 +740,7 @@
       verificationTitle.textContent = 'Verify Your Email';
       document.getElementById('lookup-email').value = '';
       verificationCode.value = '';
+      verificationDigits.forEach((input) => { input.value = ''; });
       lookupStatus.textContent = '';
       rememberDevice.checked = true;
     }
@@ -716,18 +791,28 @@
 
         (result.student.classes || []).forEach((item) => {
           const li = document.createElement('li');
+          const className = String(item.className ?? item.name ?? item.date ?? 'Class');
 
           if (item.registered) {
+            const details = document.createElement('div');
+            const name = document.createElement('span');
             const date = document.createElement('span');
             const status = document.createElement('span');
-            li.classList.add('class-card-registered');
+            name.className = 'class-name';
+            name.textContent = className;
+            date.className = 'class-date';
             date.textContent = String(item.date);
+            details.className = 'class-details';
+            details.append(name, date);
             status.textContent = 'Registered';
             status.className = 'class-status';
-            li.append(date, status);
+            li.append(details, status);
+            li.classList.add('class-card-registered');
           } else {
             const label = document.createElement('label');
             const checkbox = document.createElement('input');
+            const details = document.createElement('span');
+            const name = document.createElement('span');
             const date = document.createElement('span');
             const spots = document.createElement('span');
 
@@ -737,7 +822,8 @@
 
             label.className = 'class-choice';
             checkbox.type = 'checkbox';
-            checkbox.value = String(item.date);
+            checkbox.value = className;
+            checkbox.dataset.date = String(item.date);
 
             if (spotsRemaining !== null && spotsRemaining <= 0) {
               checkbox.disabled = true;
@@ -745,6 +831,10 @@
             }
 
             checkbox.addEventListener('change', updateClassTotal);
+            details.className = 'class-details';
+            name.className = 'class-name';
+            name.textContent = className;
+            date.className = 'class-date';
             date.textContent = String(item.date);
             spots.className = 'class-spots';
             spots.textContent = spotsRemaining === null
@@ -753,7 +843,8 @@
                 ? 'Full'
                 : `${spotsRemaining} ${spotsRemaining === 1 ? 'spot' : 'spots'} available`;
 
-            label.append(checkbox, date, spots);
+            details.append(name, date);
+            label.append(checkbox, details, spots);
             li.append(label);
           }
 
@@ -781,12 +872,14 @@
           email: lookupEmail
         });
 
+        verificationCode.value = '';
+        verificationDigits.forEach((input) => { input.value = ''; });
         lookupForm.hidden = true;
         codeVerification.hidden = false;
         resendCode.hidden = false;
         verificationTitle.textContent = 'Enter Your Code';
         lookupStatus.textContent = `A 6-digit code was sent to ${lookupEmail}.`;
-        verificationCode.focus();
+        verificationDigits[0].focus();
       } catch (error) {
         lookupStatus.textContent = error.name === 'AbortError'
           ? 'Sending the code timed out. Please try again.'
@@ -806,8 +899,14 @@
     codeVerification.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (!codeVerification.reportValidity()) return;
+      syncVerificationCode();
+      if (verificationCode.value.length !== 6) {
+        verificationDigits.find((input) => !input.value)?.focus();
+        lookupStatus.textContent = 'Enter all 6 digits in the verification code.';
+        return;
+      }
 
-      const verificationCodeValue = verificationCode.value.trim();
+      const verificationCodeValue = verificationCode.value;
       const email = document.getElementById('lookup-email').value.trim();
 
       resendCode.disabled = true;
@@ -839,9 +938,19 @@
       if (savedSession && savedSession.email && savedSession.expiresAt > Date.now()) {
         lookupEmail = savedSession.email;
         document.getElementById('lookup-email').value = lookupEmail;
-        lookupStatus.textContent = 'Welcome back. Loading your classes…';
+        lookupForm.hidden = true;
+        rememberDevice.closest('.remember-device').hidden = true;
+        codeVerification.hidden = true;
+        resendCode.hidden = true;
+        verificationTitle.textContent = 'Welcome back';
+        lookupStatus.classList.add('is-returning-user');
+        lookupStatus.textContent = 'Loading your classes…';
         lookUpVerifiedStudent().catch((error) => {
-          lookupStatus.textContent = `Couldn’t load your classes: ${error.message}`;
+          lookupStatus.classList.remove('is-returning-user');
+          lookupForm.hidden = false;
+          rememberDevice.closest('.remember-device').hidden = false;
+          verificationTitle.textContent = 'Verify Your Email';
+          lookupStatus.textContent = `Couldn’t load your classes. Please verify your email again. (${error.message})`;
         });
       } else if (savedSession) {
         forgetRememberedEmail();
@@ -898,12 +1007,19 @@
             const li = checkbox.closest('li');
             li.replaceChildren();
 
+            const details = document.createElement('div');
+            const name = document.createElement('span');
             const date = document.createElement('span');
             const status = document.createElement('span');
-            date.textContent = classResult.className;
+            name.className = 'class-name';
+            name.textContent = classResult.className;
+            date.className = 'class-date';
+            date.textContent = checkbox.dataset.date || '';
+            details.className = 'class-details';
+            details.append(name, date);
             status.textContent = 'Registered';
             status.className = 'class-status';
-            li.append(date, status);
+            li.append(details, status);
             li.classList.add('class-card-registered');
           } else {
             messages.push(`${classResult.className}: ${classResult.error || 'Could not sign up'}`);
@@ -1024,6 +1140,52 @@
         submitButton.textContent = 'Submit registration';
       }
     });
+
+    function syncVerificationCode() {
+      verificationCode.value = verificationDigits.map((input) => input.value).join('');
+    }
+
+    verificationDigits.forEach((input, index) => {
+      input.addEventListener('input', () => {
+        const digits = input.value.replace(/\D/g, '');
+        input.value = digits.slice(-1);
+        syncVerificationCode();
+
+        if (input.value && index < verificationDigits.length - 1) {
+          verificationDigits[index + 1].focus();
+        }
+      });
+
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Backspace' && !input.value && index > 0) {
+          verificationDigits[index - 1].focus();
+          verificationDigits[index - 1].value = '';
+          syncVerificationCode();
+        }
+
+        if (event.key === 'ArrowLeft' && index > 0) {
+          verificationDigits[index - 1].focus();
+        }
+
+        if (event.key === 'ArrowRight' && index < verificationDigits.length - 1) {
+          verificationDigits[index + 1].focus();
+        }
+      });
+
+      input.addEventListener('paste', (event) => {
+        const pastedDigits = event.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6);
+        if (!pastedDigits) return;
+
+        event.preventDefault();
+        verificationDigits.forEach((digitInput, digitIndex) => {
+          digitInput.value = pastedDigits[digitIndex] || '';
+        });
+        syncVerificationCode();
+        verificationDigits[Math.min(pastedDigits.length, 5)].focus();
+      });
+    });
+
+    verificationDigits[0].focus();
   </script>
 </body>
 </html>
