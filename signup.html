@@ -254,9 +254,9 @@
       .content { width: min(var(--content-width), calc(100% - 2rem)); }
       .header { padding-top: 3rem; }
       .form-section { padding-top: .75rem; }
-      .signup-forest-wrap { height: 10rem; margin-top: -2rem; }
+      .signup-forest-wrap { height: 10rem; margin-top: .75rem; }
       .signup-forest-art {
-        left: -3rem;
+        left: -5rem;
         width: min(88vw, 30rem);
       }
     }
@@ -471,7 +471,7 @@
     .signup-forest-wrap {
       position: relative;
       height: clamp(10rem, 22vw, 17rem);
-      margin-top: 0rem;
+      margin-top: 1rem;
       overflow: hidden;
       pointer-events: none;
     }
@@ -479,7 +479,7 @@
     .signup-forest-art {
       position: absolute;
       bottom: -.7rem;
-      left: max(-5rem, calc((100vw - var(--content-width)) / 2 - 8rem));
+      left: max(-8rem, calc((100vw - var(--content-width)) / 2 - 11rem));
       width: clamp(30rem, 75vw, 46rem);
       height: auto;
       margin: 0;
@@ -510,7 +510,7 @@
 
           <label class="remember-device" for="remember-device">
             <input id="remember-device" type="checkbox" checked>
-            Remember this device for 30 days
+            Remember this device
           </label>
 
           <form class="lookup-form" id="code-verification" autocomplete="off" hidden>
@@ -585,7 +585,7 @@
             </div>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
-        </div>
+        </div style="text-align: center;">
         <button class="text-button" id="change-email" type="button" hidden>Use a different email / forget this device</button>
       </div>
       <div class="signup-forest-wrap" aria-hidden="true">

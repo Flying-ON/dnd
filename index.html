@@ -201,14 +201,14 @@
     .details-section {
       position: relative;
       overflow: hidden;
-      padding-bottom: clamp(11rem, 18vw, 15rem);
+      padding-bottom: clamp(12rem, 19vw, 16rem);
     }
 
     .forest-art {
       position: absolute;
       bottom: .75rem;
-      left: max(-5rem, calc((100vw - var(--content-width)) / 2 - 8rem));
-      width: clamp(30rem, 75vw, 46rem);
+      left: -5rem;
+      width: clamp(30rem, 75vw, 68rem);
       height: auto;
       margin: 0;
       pointer-events: none;
@@ -454,6 +454,12 @@
       font-size: .9rem;
     }
 
+    @media (min-width: 701px) {
+      html {
+        font-size: 125%;
+      }
+    }
+
     @media (max-width: 700px) {
       .content {
         width: min(var(--content-width), calc(100% - 2rem));
@@ -487,7 +493,7 @@
 
       .forest-art {
         bottom: .5rem;
-        left: -3rem;
+        left: -5rem;
         width: min(88vw, 30rem);
       }
 
