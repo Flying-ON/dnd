@@ -254,6 +254,11 @@
       .content { width: min(var(--content-width), calc(100% - 2rem)); }
       .header { padding-top: 3rem; }
       .form-section { padding-top: .75rem; }
+      .signup-forest-wrap { height: 10rem; margin-top: -2rem; }
+      .signup-forest-art {
+        left: -3rem;
+        width: min(88vw, 30rem);
+      }
     }
 
     @media (max-width: 520px) {
@@ -413,6 +418,72 @@
       text-align: center;
       text-underline-offset: .15em;
     }
+
+    .text-button {
+      margin-top: .85rem;
+      padding: 0;
+      border: 0;
+      color: var(--rust);
+      background: transparent;
+      cursor: pointer;
+      font: 600 .95rem "DM Sans", sans-serif;
+      text-decoration: underline;
+      text-underline-offset: .15em;
+    }
+
+    .text-button:disabled { cursor: wait; opacity: .65; }
+
+    .remember-device {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      margin-top: .8rem;
+      font-size: .9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .remember-device input {
+      width: 1.1rem;
+      min-height: 1.1rem;
+      margin: 0;
+      accent-color: var(--rust);
+    }
+
+    .waiver-label {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      margin-bottom: 0;
+      cursor: pointer;
+    }
+
+    .waiver-label input[type="checkbox"] {
+      flex: 0 0 1.15rem;
+      width: 1.15rem;
+      height: 1.15rem;
+      min-height: 1.15rem;
+      margin: 0;
+      padding: 0;
+      accent-color: var(--rust);
+    }
+
+    .signup-forest-wrap {
+      position: relative;
+      height: clamp(10rem, 22vw, 17rem);
+      margin-top: 0rem;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .signup-forest-art {
+      position: absolute;
+      bottom: -.7rem;
+      left: max(-5rem, calc((100vw - var(--content-width)) / 2 - 8rem));
+      width: clamp(30rem, 75vw, 46rem);
+      height: auto;
+      margin: 0;
+    }
   </style>
 </head>
 <body>
@@ -428,14 +499,29 @@
     <section class="form-section" aria-label="Student signup">
       <div class="content">
         <div class="lookup-panel" id="lookup-panel">
-          <h2>Find Your Classes</h2>
+          <h2 id="verification-title">Verify Your Email</h2>
           <form class="lookup-form" id="email-lookup" autocomplete="on">
             <div>
               <label for="lookup-email">Email <span aria-hidden="true">*</span></label>
               <input id="lookup-email" name="email" type="email" autocomplete="email" maxlength="254" required>
             </div>
-            <button class="submit-button" type="submit">Continue</button>
+            <button class="submit-button" type="submit">Send code</button>
           </form>
+
+          <label class="remember-device" for="remember-device">
+            <input id="remember-device" type="checkbox" checked>
+            Remember this device for 30 days
+          </label>
+
+          <form class="lookup-form" id="code-verification" autocomplete="off" hidden>
+            <div>
+              <label for="verification-code">Verification code <span aria-hidden="true">*</span></label>
+              <input id="verification-code" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+            </div>
+            <button class="submit-button" type="submit">Verify</button>
+          </form>
+
+          <button class="text-button" id="resend-code" type="button" hidden>Send a new code</button>
           <p class="lookup-status" id="lookup-status" role="status" aria-live="polite"></p>
         </div>
 
@@ -457,7 +543,7 @@
         <div class="interest-panel" id="registration-panel" hidden>
           <h2 id="interest-title">Student Registration</h2>
           <p class="interest-intro">Enter your information to register for classes.</p>
-          <form id="interest-signup" action="https://script.google.com/macros/s/AKfycbxo-7ol_qAlGgyohQB5nVjLtG2nyfW-TWgQFPToFrGCA7LO548-NLOspdu4tZKVUU0mUw/exec" method="post" autocomplete="on">
+          <form id="interest-signup" action="https://script.google.com/macros/s/AKfycbxPjdRBYmpYFdEt1x28v5Pdr2sIWr6PwX5na6IvInPeVVjS1JCwKU-tq-hnetTFz9JkrQ/exec" method="post" autocomplete="on">
             <div class="interest-fields">
               <div>
                 <label for="parent-name">Parent name <span aria-hidden="true">*</span></label>
@@ -500,6 +586,10 @@
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
+        <button class="text-button" id="change-email" type="button" hidden>Use a different email / forget this device</button>
+      </div>
+      <div class="signup-forest-wrap" aria-hidden="true">
+        <img class="signup-forest-art" src="https://static.wixstatic.com/media/a1ee96_9f9fd4f50e3c4784ae9e5f7c7d3c954f~mv2.png/v1/fill/w_2172,h_723,al_c,q_90,enc_avif,quality_auto/Modern%20Hillside%20Villas.png" alt="">
       </div>
     </section>
 
@@ -513,7 +603,7 @@
   </main>
 
   <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxo-7ol_qAlGgyohQB5nVjLtG2nyfW-TWgQFPToFrGCA7LO548-NLOspdu4tZKVUU0mUw/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxPjdRBYmpYFdEt1x28v5Pdr2sIWr6PwX5na6IvInPeVVjS1JCwKU-tq-hnetTFz9JkrQ/exec';
 
     const lookupForm = document.getElementById('email-lookup');
     const lookupPanel = document.getElementById('lookup-panel');
@@ -529,7 +619,56 @@
     const venmoPanel = document.getElementById('venmo-panel');
     const venmoLink = document.getElementById('venmo-link');
 
+    const codeVerification = document.getElementById('code-verification');
+    const verificationCode = document.getElementById('verification-code');
+    const resendCode = document.getElementById('resend-code');
+    const verificationTitle = document.getElementById('verification-title');
+    const rememberDevice = document.getElementById('remember-device');
+    const changeEmailButton = document.getElementById('change-email');
+    const REMEMBERED_EMAIL_KEY = 'ondms-verified-email';
+    const REMEMBER_DURATION_MS = 30 * 24 * 60 * 60 * 1000;
+
     let lookupEmail = '';
+
+    function rememberVerifiedEmail(email) {
+      try {
+        if (rememberDevice.checked) {
+          localStorage.setItem(REMEMBERED_EMAIL_KEY, JSON.stringify({
+            email,
+            expiresAt: Date.now() + REMEMBER_DURATION_MS
+          }));
+        } else {
+          localStorage.removeItem(REMEMBERED_EMAIL_KEY);
+        }
+      } catch (error) {
+        console.warn('Could not save this device preference:', error);
+      }
+    }
+
+    function forgetRememberedEmail() {
+      try {
+        localStorage.removeItem(REMEMBERED_EMAIL_KEY);
+      } catch (error) {
+        console.warn('Could not clear the remembered email:', error);
+      }
+    }
+
+    function showEmailEntry() {
+      forgetRememberedEmail();
+      lookupEmail = '';
+      lookupPanel.hidden = false;
+      studentPanel.hidden = true;
+      registrationPanel.hidden = true;
+      changeEmailButton.hidden = true;
+      lookupForm.hidden = false;
+      codeVerification.hidden = true;
+      resendCode.hidden = true;
+      verificationTitle.textContent = 'Verify Your Email';
+      document.getElementById('lookup-email').value = '';
+      verificationCode.value = '';
+      lookupStatus.textContent = '';
+      rememberDevice.checked = true;
+    }
 
     function updateClassTotal() {
       const selectedCount = classList.querySelectorAll('input[type="checkbox"]:checked').length;
@@ -537,98 +676,179 @@
       signupClassesButton.disabled = selectedCount === 0;
     }
 
-    lookupForm.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      if (!lookupForm.reportValidity()) return;
+    async function postToAppsScript(payload) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
 
+      try {
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          body: new URLSearchParams(payload),
+          signal: controller.signal
+        });
+
+        clearTimeout(timeoutId);
+        if (!response.ok) throw new Error(`Request failed (${response.status})`);
+
+        const result = await response.json();
+        if (!result.success) throw new Error(result.error || 'Request failed');
+        return result;
+      } catch (error) {
+        clearTimeout(timeoutId);
+        throw error;
+      }
+    }
+
+    async function lookUpVerifiedStudent() {
+      const result = await postToAppsScript({
+        action: 'lookup',
+        email: lookupEmail
+      });
+
+      lookupPanel.hidden = true;
+
+      if (result.found && result.student) {
+        studentPanel.hidden = false;
+        registrationPanel.hidden = true;
+        changeEmailButton.hidden = false;
+        studentTitle.textContent = `${result.student.name}'s Classes`;
+        classList.replaceChildren();
+
+        (result.student.classes || []).forEach((item) => {
+          const li = document.createElement('li');
+
+          if (item.registered) {
+            const date = document.createElement('span');
+            const status = document.createElement('span');
+            li.classList.add('class-card-registered');
+            date.textContent = String(item.date);
+            status.textContent = 'Registered';
+            status.className = 'class-status';
+            li.append(date, status);
+          } else {
+            const label = document.createElement('label');
+            const checkbox = document.createElement('input');
+            const date = document.createElement('span');
+            const spots = document.createElement('span');
+
+            const spotsRemaining = Number.isFinite(Number(item.spotsRemaining))
+              ? Number(item.spotsRemaining)
+              : null;
+
+            label.className = 'class-choice';
+            checkbox.type = 'checkbox';
+            checkbox.value = String(item.date);
+
+            if (spotsRemaining !== null && spotsRemaining <= 0) {
+              checkbox.disabled = true;
+              li.classList.add('class-card-full');
+            }
+
+            checkbox.addEventListener('change', updateClassTotal);
+            date.textContent = String(item.date);
+            spots.className = 'class-spots';
+            spots.textContent = spotsRemaining === null
+              ? 'Spots available'
+              : spotsRemaining === 0
+                ? 'Full'
+                : `${spotsRemaining} ${spotsRemaining === 1 ? 'spot' : 'spots'} available`;
+
+            label.append(checkbox, date, spots);
+            li.append(label);
+          }
+
+          classList.append(li);
+        });
+
+        updateClassTotal();
+      } else {
+        studentPanel.hidden = true;
+        registrationPanel.hidden = false;
+        changeEmailButton.hidden = false;
+        document.getElementById('email').value = lookupEmail;
+      }
+    }
+
+    async function sendVerificationCode() {
       lookupEmail = document.getElementById('lookup-email').value.trim();
       lookupButton.disabled = true;
-      lookupButton.textContent = 'Looking up…';
+      lookupButton.textContent = 'Sending…';
       lookupStatus.textContent = '';
 
       try {
-        const body = new URLSearchParams({
-          action: 'lookup',
+        await postToAppsScript({
+          action: 'sendCode',
           email: lookupEmail
         });
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 15000);
-        const response = await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          body,
-          signal: controller.signal
-        });
-        clearTimeout(timeoutId);
 
-        if (!response.ok) throw new Error('Lookup request failed');
-
-        const result = await response.json();
-
-        if (result.success && result.found && result.student) {
-          lookupPanel.hidden = true;
-          studentPanel.hidden = false;
-          studentTitle.textContent = `${result.student.name}'s Classes`;
-          classList.replaceChildren();
-
-          (result.student.classes || []).forEach((item) => {
-            const li = document.createElement('li');
-
-            if (item.registered) {
-              const date = document.createElement('span');
-              const status = document.createElement('span');
-              date.textContent = String(item.date);
-              status.textContent = 'Registered';
-              status.className = 'class-status';
-              li.append(date, status);
-              li.classList.add('class-card-registered');
-            } else {
-              const label = document.createElement('label');
-              const checkbox = document.createElement('input');
-              const date = document.createElement('span');
-              const spots = document.createElement('span');
-
-              const spotsRemaining = Number.isFinite(Number(item.spotsRemaining))
-                ? Number(item.spotsRemaining)
-                : null;
-
-              label.className = 'class-choice';
-              checkbox.type = 'checkbox';
-              checkbox.value = String(item.date);
-
-              if (spotsRemaining !== null && spotsRemaining <= 0) {
-                checkbox.disabled = true;
-                li.classList.add('class-card-full');
-              }
-
-              checkbox.addEventListener('change', updateClassTotal);
-              date.textContent = String(item.date);
-              spots.className = 'class-spots';
-              spots.textContent = spotsRemaining === null
-                ? 'Spots available'
-                : `${spotsRemaining} ${spotsRemaining === 1 ? 'spot' : 'spots'} available`;
-
-              label.append(checkbox, date, spots);
-              li.append(label);
-            }
-
-            classList.append(li);
-          });
-
-          updateClassTotal();
-          return;
-        }
-
-        lookupPanel.hidden = true;
-        studentPanel.hidden = true;
-        registrationPanel.hidden = false;
-        document.getElementById('email').value = lookupEmail;
+        lookupForm.hidden = true;
+        codeVerification.hidden = false;
+        resendCode.hidden = false;
+        verificationTitle.textContent = 'Enter Your Code';
+        lookupStatus.textContent = `A 6-digit code was sent to ${lookupEmail}.`;
+        verificationCode.focus();
       } catch (error) {
-        lookupStatus.textContent = 'We couldn’t complete the lookup. Please try again.';
+        lookupStatus.textContent = error.name === 'AbortError'
+          ? 'Sending the code timed out. Please try again.'
+          : `Couldn’t send the code: ${error.message}`;
       } finally {
         lookupButton.disabled = false;
-        lookupButton.textContent = 'Continue';
+        lookupButton.textContent = 'Send code';
+      }
+    }
+
+    lookupForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!lookupForm.reportValidity()) return;
+      await sendVerificationCode();
+    });
+
+    codeVerification.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!codeVerification.reportValidity()) return;
+
+      const verificationCodeValue = verificationCode.value.trim();
+      const email = document.getElementById('lookup-email').value.trim();
+
+      resendCode.disabled = true;
+
+      try {
+        await postToAppsScript({
+          action: 'verifyCode',
+          email,
+          code: verificationCodeValue
+        });
+
+        lookupEmail = email;
+        rememberVerifiedEmail(email);
+        await lookUpVerifiedStudent();
+      } catch (error) {
+        lookupStatus.textContent = error.name === 'AbortError'
+          ? 'Verification timed out. Please try again.'
+          : `Verification failed: ${error.message}`;
+      } finally {
+        resendCode.disabled = false;
       }
     });
+
+    resendCode.addEventListener('click', sendVerificationCode);
+    changeEmailButton.addEventListener('click', showEmailEntry);
+
+    try {
+      const savedSession = JSON.parse(localStorage.getItem(REMEMBERED_EMAIL_KEY) || 'null');
+      if (savedSession && savedSession.email && savedSession.expiresAt > Date.now()) {
+        lookupEmail = savedSession.email;
+        document.getElementById('lookup-email').value = lookupEmail;
+        lookupStatus.textContent = 'Welcome back. Loading your classes…';
+        lookUpVerifiedStudent().catch((error) => {
+          lookupStatus.textContent = `Couldn’t load your classes: ${error.message}`;
+        });
+      } else if (savedSession) {
+        forgetRememberedEmail();
+      }
+    } catch (error) {
+      forgetRememberedEmail();
+    }
 
     signupClassesButton.addEventListener('click', async () => {
       const classNames = [...classList.querySelectorAll('input[type="checkbox"]:checked')]
@@ -795,10 +1015,7 @@
         status.dataset.state = 'success';
         status.textContent = 'Thanks! I’ll be in touch soon!';
 
-        lookupForm.dispatchEvent(new SubmitEvent('submit', {
-          cancelable: true,
-          bubbles: true
-        }));
+        await lookUpVerifiedStudent();
       } catch (error) {
         status.dataset.state = 'error';
         status.textContent = 'We couldn’t send your form. Please check your connection and try again.';
