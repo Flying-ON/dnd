@@ -19,7 +19,7 @@
       --gold: #c89d5c;
       --line: rgba(194, 184, 168, .7);
       --content-width: 70rem;
-      --paper-texture: url("https://static.wixstatic.com/media/a1ee96_01a72ab52cc34f6b90029938c1a03c3e~mv2.png");
+      --paper-texture: url("assets/parchment.webp");
     }
 
     *,
@@ -406,8 +406,28 @@
     }
 
     .submit-button:disabled {
-      cursor: wait;
+      cursor: default;
       opacity: .7;
+    }
+
+    .submit-button.is-loading {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+    }
+
+    .submit-button.is-loading::before {
+      width: 1.65em;
+      height: 1.65em;
+      flex: 0 0 auto;
+      background: url("assets/d20 white.webp") center / contain no-repeat;
+      content: "";
+      animation: d20-spin 1s linear infinite;
+    }
+
+    @keyframes d20-spin {
+      to { transform: rotate(360deg); }
     }
 
     .form-status {
@@ -526,6 +546,10 @@
         scroll-behavior: auto;
       }
 
+      .submit-button.is-loading::before {
+        animation-duration: 1.8s;
+      }
+
       *,
       *::before,
       *::after {
@@ -551,14 +575,14 @@
         <p class="age-range">Ages 11–15</p>
         <a class="button" href="#interest-form">Sign up</a>
       </div>
-      <img class="cloud-art" src="https://static.wixstatic.com/media/a1ee96_47da4bcc14d94f78abb0f4e5fdaaa53b~mv2.png/v1/fill/w_2118,h_706,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Modern%20Hillside%20Villas.png" alt="" aria-hidden="true">
+      <img class="cloud-art" src="assets/Cloud.webp" alt="" aria-hidden="true">
     </section>
 
     <section class="section about-section" aria-labelledby="about-title">
       <div class="content">
         <h2 class="section-title" id="about-title">About</h2>
         <p class="about-copy">While Dungeons and Dragons is technically a game, it feels more like a creative medium. As a group, we build a story together, figuring out how to collaborate, cooperate, and problem solve along the way. Although the Dungeon Master is in charge of creating the world, the players and their characters ultimately are the ones to drive the story.</p>
-        <img class="landscape-art mountain-art" src="https://static.wixstatic.com/media/a1ee96_1b3b4d8cb2f64e95b6a3ac38c21e7051~mv2.png/v1/fill/w_2187,h_719,al_c,q_90,enc_avif,quality_auto/Modern%20Hillside%20Villas.png" alt="" aria-hidden="true">
+        <img class="landscape-art mountain-art" src="assets/Mountain.webp" alt="" aria-hidden="true">
       </div>
     </section>
 
@@ -642,7 +666,7 @@
           </form>
         </section>
       </div>
-      <img class="forest-art" src="https://static.wixstatic.com/media/a1ee96_9f9fd4f50e3c4784ae9e5f7c7d3c954f~mv2.png/v1/fill/w_2172,h_723,al_c,q_90,enc_avif,quality_auto/Modern%20Hillside%20Villas.png" alt="" aria-hidden="true">
+      <img class="forest-art" src="assets/Forest.webp" alt="" aria-hidden="true">
     </section>
   </main>
 
@@ -696,6 +720,7 @@
       if (!form.reportValidity()) return;
 
       submitButton.disabled = true;
+      submitButton.classList.add('is-loading');
       submitButton.textContent = 'Sending…';
       status.textContent = '';
       status.dataset.state = '';
@@ -715,6 +740,7 @@
         status.textContent = 'We couldn’t send your form. Please check your connection and try again.';
       } finally {
         submitButton.disabled = false;
+        submitButton.classList.remove('is-loading');
         submitButton.textContent = 'Send interest form';
       }
     });

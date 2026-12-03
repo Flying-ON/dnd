@@ -18,7 +18,7 @@
       --gold: #c89d5c;
       --line: rgba(194, 184, 168, .7);
       --content-width: 70rem;
-      --paper-texture: url("https://static.wixstatic.com/media/a1ee96_01a72ab52cc34f6b90029938c1a03c3e~mv2.png");
+      --paper-texture: url("assets/parchment.webp");
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -214,7 +214,36 @@
       transform: translateY(-1px);
     }
 
-    .submit-button:disabled { cursor: wait; opacity: .7; }
+    .submit-button:disabled { cursor: default; opacity: .7; }
+
+    .is-loading {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+    }
+
+    .is-loading::before {
+      width: 1.65em;
+      height: 1.65em;
+      flex: 0 0 auto;
+      background: url("assets/d20 white.webp") center / contain no-repeat;
+      content: "";
+      animation: button-spin 1s linear infinite;
+    }
+
+    .interest-submit-button.is-loading::before {
+      background-image: url("assets/d20 white.webp");
+    }
+
+    @keyframes button-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .is-loading::before,
+      .lookup-status.is-returning-user::before { animation-duration: 1.8s; }
+    }
 
     .form-status {
       min-height: 1.5rem;
@@ -288,11 +317,24 @@
     }
 
     .lookup-status.is-returning-user {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
       margin-block: 1.5rem;
       font-size: clamp(1.25rem, 3vw, 1.7rem);
       font-weight: 700;
       line-height: 1.4;
       text-align: center;
+    }
+
+    .lookup-status.is-returning-user::before {
+      width: 2.5em;
+      height: 2.5em;
+      flex: 0 0 auto;
+      background: url("assets/d20 Black.webp") center / contain no-repeat;
+      content: "";
+      animation: button-spin 1.2s linear infinite;
     }
 
     .student-panel {
@@ -443,7 +485,7 @@
       text-underline-offset: .15em;
     }
 
-    .text-button:disabled { cursor: wait; opacity: .65; }
+    .text-button:disabled { cursor: default; opacity: .65; }
 
     .remember-device {
       display: flex;
@@ -616,7 +658,7 @@
         <div class="interest-panel" id="registration-panel" hidden>
           <h2 id="interest-title">Student Registration</h2>
           <p class="interest-intro">Enter your information to register for classes.</p>
-          <form id="interest-signup" action="https://script.google.com/macros/s/AKfycbxw8tM9Y2t3lp_qDq-InbLo76fz0rQJhCNK8aIbtfGNSJXg0qc1p0s0L9YB8w_GKM-wpg/exec" method="post" autocomplete="on">
+          <form id="interest-signup" action="https://script.google.com/macros/s/AKfycbzmCYDbKdQZ97vaJiahd0JHfL7EM3V3uBI9hUuSvoXbIhXKWLjqlF43XbkycE3qLBI4Gw/exec" method="post" autocomplete="on">
             <div class="interest-fields">
               <div>
                 <label for="parent-name">Parent name <span aria-hidden="true">*</span></label>
@@ -653,7 +695,7 @@
                 </label>
               </div>
               <div class="field-wide">
-                <button class="submit-button" type="submit">Submit registration</button>
+                <button class="submit-button interest-submit-button" type="submit">Submit registration</button>
               </div>
             </div>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
@@ -662,7 +704,7 @@
         <button class="text-button" id="change-email" type="button" hidden>Use a different email / forget this device</button>
       </div>
       <div class="signup-forest-wrap" aria-hidden="true">
-        <img class="signup-forest-art" src="https://static.wixstatic.com/media/a1ee96_9f9fd4f50e3c4784ae9e5f7c7d3c954f~mv2.png/v1/fill/w_2172,h_723,al_c,q_90,enc_avif,quality_auto/Modern%20Hillside%20Villas.png" alt="">
+        <img class="signup-forest-art" src="assets/Forest.webp" alt="">
       </div>
     </section>
 
@@ -676,7 +718,7 @@
   </main>
 
   <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxw8tM9Y2t3lp_qDq-InbLo76fz0rQJhCNK8aIbtfGNSJXg0qc1p0s0L9YB8w_GKM-wpg/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmCYDbKdQZ97vaJiahd0JHfL7EM3V3uBI9hUuSvoXbIhXKWLjqlF43XbkycE3qLBI4Gw/exec';
 
     const lookupForm = document.getElementById('email-lookup');
     const lookupPanel = document.getElementById('lookup-panel');
@@ -860,10 +902,11 @@
       }
     }
 
-    async function sendVerificationCode() {
+    async function sendVerificationCode(button = lookupButton) {
       lookupEmail = document.getElementById('lookup-email').value.trim();
-      lookupButton.disabled = true;
-      lookupButton.textContent = 'Sending…';
+      const originalLabel = button.textContent;
+      button.disabled = true;
+      button.classList.add('is-loading');
       lookupStatus.textContent = '';
 
       try {
@@ -885,8 +928,9 @@
           ? 'Sending the code timed out. Please try again.'
           : `Couldn’t send the code: ${error.message}`;
       } finally {
-        lookupButton.disabled = false;
-        lookupButton.textContent = 'Send code';
+        button.disabled = false;
+        button.classList.remove('is-loading');
+        button.textContent = originalLabel;
       }
     }
 
@@ -909,6 +953,11 @@
       const verificationCodeValue = verificationCode.value;
       const email = document.getElementById('lookup-email').value.trim();
 
+      const verifyButton = codeVerification.querySelector('button[type="submit"]');
+      const verifyButtonLabel = verifyButton.textContent;
+      verifyButton.disabled = true;
+      verifyButton.classList.add('is-loading');
+      verifyButton.textContent = 'Verifying…';
       resendCode.disabled = true;
 
       try {
@@ -926,11 +975,14 @@
           ? 'Verification timed out. Please try again.'
           : `Verification failed: ${error.message}`;
       } finally {
+        verifyButton.disabled = false;
+        verifyButton.classList.remove('is-loading');
+        verifyButton.textContent = verifyButtonLabel;
         resendCode.disabled = false;
       }
     });
 
-    resendCode.addEventListener('click', sendVerificationCode);
+    resendCode.addEventListener('click', () => sendVerificationCode(resendCode));
     changeEmailButton.addEventListener('click', showEmailEntry);
 
     try {
@@ -960,12 +1012,17 @@
     }
 
     signupClassesButton.addEventListener('click', async () => {
-      const classNames = [...classList.querySelectorAll('input[type="checkbox"]:checked')]
-        .map((checkbox) => checkbox.value);
+      const classSelections = [...classList.querySelectorAll('input[type="checkbox"]:checked')]
+        .map((checkbox) => ({
+          className: checkbox.value,
+          date: checkbox.dataset.date || ''
+        }));
 
-      if (classNames.length === 0) return;
+      if (classSelections.length === 0) return;
 
+      const signupButtonLabel = signupClassesButton.textContent;
       signupClassesButton.disabled = true;
+      signupClassesButton.classList.add('is-loading');
       signupClassesButton.textContent = 'Signing up…';
       studentStatus.textContent = '';
 
@@ -973,7 +1030,7 @@
         const body = new URLSearchParams({
           action: 'signup',
           email: lookupEmail,
-          classNames: JSON.stringify(classNames)
+          classSelections: JSON.stringify(classSelections)
         });
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 15000);
@@ -999,7 +1056,10 @@
 
         (result.results || []).forEach((classResult) => {
           const checkbox = [...classList.querySelectorAll('input[type="checkbox"]')]
-            .find((item) => item.value === classResult.className);
+            .find((item) =>
+              item.value === classResult.className &&
+              item.dataset.date === String(classResult.date)
+            );
 
           if (!checkbox) return;
 
@@ -1055,7 +1115,8 @@
           ? 'The signup request timed out. Please try again.'
           : `Signup failed: ${error.message}`;
       } finally {
-        signupClassesButton.textContent = 'Sign up for selected classes';
+        signupClassesButton.classList.remove('is-loading');
+        signupClassesButton.textContent = signupButtonLabel;
         updateClassTotal();
       }
     });
@@ -1098,7 +1159,9 @@
       event.preventDefault();
       if (!form.reportValidity()) return;
 
+      const submitButtonLabel = submitButton.textContent;
       submitButton.disabled = true;
+      submitButton.classList.add('is-loading');
       submitButton.textContent = 'Sending…';
       status.textContent = '';
       status.dataset.state = '';
@@ -1137,7 +1200,8 @@
         status.textContent = 'We couldn’t send your form. Please check your connection and try again.';
       } finally {
         submitButton.disabled = false;
-        submitButton.textContent = 'Submit registration';
+        submitButton.classList.remove('is-loading');
+        submitButton.textContent = submitButtonLabel;
       }
     });
 
