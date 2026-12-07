@@ -63,7 +63,6 @@
 
     .header-kicker {
       margin-bottom: .35rem;
-      color: var(--rust);
       font-family: "Cinzel", Georgia, serif;
       font-size: clamp(.95rem, 2vw, 1.15rem);
       font-weight: 700;
@@ -242,7 +241,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       .is-loading::before,
-      .lookup-status.is-returning-user::before { animation-duration: 1.8s; }
+      .lookup-status.is-returning-user::before,
+      .student-status.is-loading::before { animation-duration: 1.8s; }
     }
 
     .form-status {
@@ -316,6 +316,21 @@
       font-size: .95rem;
     }
 
+    .student-status.is-loading {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+    }
+
+    .student-status.is-loading::before {
+      width: 1.8em;
+      height: 1.8em;
+      flex: 0 0 auto;
+      background: url("assets/d20 Black.webp") center / contain no-repeat;
+      content: "";
+      animation: button-spin 1.2s linear infinite;
+    }
+
     .lookup-status.is-returning-user {
       display: flex;
       align-items: center;
@@ -365,6 +380,24 @@
     .class-list li.class-card-registered {
       border-color: rgba(53, 90, 59, .35);
       background: rgba(53, 90, 59, .07);
+    }
+
+    .class-list li.class-card-one-shot {
+      border-color: #b7c5d0;
+      background: rgba(232, 238, 243, .92);
+    }
+
+    .class-list li.class-card-one-shot.class-card-registered {
+      border-color: rgba(53, 90, 59, .35);
+      background: rgba(53, 90, 59, .07);
+    }
+
+    .class-list li.class-card-one-shot .class-spots {
+      color: #526f8a;
+    }
+
+    .class-list li.class-card-one-shot .class-name {
+      color: var(--ink);
     }
 
     .class-list li.class-card-full {
@@ -485,6 +518,11 @@
       text-underline-offset: .15em;
     }
 
+    #change-email {
+      display: block;
+      margin-inline: auto;
+    }
+
     .text-button:disabled { cursor: default; opacity: .65; }
 
     .remember-device {
@@ -504,37 +542,95 @@
       accent-color: var(--rust);
     }
 
-    .waiver-label {
+    .waiver-consent {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: .65rem;
-      margin-bottom: 0;
-      cursor: pointer;
     }
 
-    .waiver-label input[type="checkbox"] {
+    .waiver-consent input[type="checkbox"] {
       flex: 0 0 1.15rem;
       width: 1.15rem;
       height: 1.15rem;
       min-height: 1.15rem;
-      margin: 0;
+      margin: .2rem 0 0;
       padding: 0;
       accent-color: var(--rust);
     }
 
+    .waiver-consent-copy {
+      margin: 0;
+      font-size: .95rem;
+      font-weight: 600;
+    }
+
+    .waiver-agreement-button {
+      display: inline;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      color: var(--rust);
+      background: transparent;
+      cursor: pointer;
+      font: inherit;
+      text-decoration: underline;
+      text-underline-offset: .15em;
+    }
+
+    .waiver-agreement-button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+      border-radius: .1rem;
+    }
+
+    .waiver-dialog {
+      width: min(42rem, calc(100% - 2rem));
+      max-height: min(80vh, 48rem);
+      padding: clamp(1.25rem, 4vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      color: var(--ink);
+      background: var(--paper);
+      box-shadow: 0 1rem 3rem rgba(44, 30, 22, .25);
+    }
+
+    html.waiver-open,
+    body.waiver-open {
+      overflow: hidden;
+    }
+
+    .waiver-dialog::backdrop {
+      background: rgba(25, 20, 16, .6);
+      backdrop-filter: blur(2px);
+    }
+
+    .waiver-dialog h2 {
+      margin-bottom: 1rem;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+    }
+
+    .waiver-dialog-content {
+      max-height: 55vh;
+      overflow-y: auto;
+      margin-bottom: 1.5rem;
+      padding-right: .25rem;
+    }
+
+    .waiver-dialog .submit-button { width: auto; min-width: 8rem; padding-inline: 1.5rem; }
+
     .signup-forest-wrap {
       position: relative;
-      height: clamp(10rem, 22vw, 17rem);
+      height: clamp(10rem, 22vw, 16rem);
       margin-top: 1rem;
-      overflow: hidden;
+      overflow: visible;
       pointer-events: none;
     }
 
     .signup-forest-art {
       position: absolute;
-      bottom: -.7rem;
-      left: max(-8rem, calc((100vw - var(--content-width)) / 2 - 11rem));
-      width: clamp(30rem, 75vw, 46rem);
+      bottom: -3rem;
+      left: -5rem;
+      width: clamp(30rem, 75vw, 68rem);
       height: auto;
       margin: 0;
     }
@@ -598,7 +694,7 @@
     <header class="header">
       <div class="content">
         <p class="header-kicker">ON DMs</p>
-        <h1>Join a Session</h1>
+        <h1>Book a Session</h1>
         <p class="header-subtitle">Weekly D&amp;D · Ages 11–15</p>
       </div>
     </header>
@@ -656,9 +752,8 @@
         </div>
 
         <div class="interest-panel" id="registration-panel" hidden>
-          <h2 id="interest-title">Student Registration</h2>
-          <p class="interest-intro">Enter your information to register for classes.</p>
-          <form id="interest-signup" action="https://script.google.com/macros/s/AKfycbzmCYDbKdQZ97vaJiahd0JHfL7EM3V3uBI9hUuSvoXbIhXKWLjqlF43XbkycE3qLBI4Gw/exec" method="post" autocomplete="on">
+          <h2 id="interest-title">Registration Information</h2>
+          <form id="interest-signup" action="https://script.google.com/macros/s/AKfycbyV4cfVsn8fY-xhi284rDIB-sv3FIH6803qQSVGcRBEBAZSXFYKjyukuI5YNQ351DUosQ/exec" method="post" autocomplete="on">
             <div class="interest-fields">
               <div>
                 <label for="parent-name">Parent name <span aria-hidden="true">*</span></label>
@@ -689,10 +784,10 @@
                 <input id="allergies" name="allergies" type="text" maxlength="500" placeholder="None">
               </div>
               <div class="field-wide">
-                <label class="waiver-label" for="waiver">
-                  <input id="waiver" name="waiver" type="checkbox" value="yes" required>
-                  I agree to the participation waiver <span aria-hidden="true">*</span>
-                </label>
+                <div class="waiver-consent">
+                  <input id="waiver" name="waiver" type="checkbox" value="yes" aria-label="I agree to the waiver terms and give my child permission to participate" required>
+                  <p class="waiver-consent-copy">I agree to the <button class="waiver-agreement-button" id="open-waiver" type="button" aria-haspopup="dialog">terms of the waiver</button> and give my child permission to participate<span aria-hidden="true">*</span></p>
+                </div>
               </div>
               <div class="field-wide">
                 <button class="submit-button interest-submit-button" type="submit">Submit registration</button>
@@ -700,13 +795,22 @@
             </div>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
-        </div style="text-align: center;">
-        <button class="text-button" id="change-email" type="button" hidden>Use a different email / forget this device</button>
+        </div>
+        <button class="text-button" id="change-email" type="button" hidden>Sign out / forget this device</button>
       </div>
       <div class="signup-forest-wrap" aria-hidden="true">
         <img class="signup-forest-art" src="assets/Forest.webp" alt="">
       </div>
     </section>
+
+    <dialog class="waiver-dialog" id="waiver-dialog" aria-labelledby="waiver-dialog-title">
+      <h2 id="waiver-dialog-title">Participation Waiver</h2>
+      <div class="waiver-dialog-content">
+        <!-- Replace this placeholder with the waiver agreement text. -->
+        <p>Add the participation waiver agreement here.</p>
+      </div>
+      <button class="submit-button" id="close-waiver" type="button">Close</button>
+    </dialog>
 
     <footer class="footer">
       <div class="content">
@@ -718,7 +822,7 @@
   </main>
 
   <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmCYDbKdQZ97vaJiahd0JHfL7EM3V3uBI9hUuSvoXbIhXKWLjqlF43XbkycE3qLBI4Gw/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyf5Jx6gA4W7bF5WdZ5v-jzrwJns0fGyQuZrmgd5pcChjq8htJSDycXuq8fs--b_YhH2A/exec';
 
     const lookupForm = document.getElementById('email-lookup');
     const lookupPanel = document.getElementById('lookup-panel');
@@ -741,10 +845,28 @@
     const verificationTitle = document.getElementById('verification-title');
     const rememberDevice = document.getElementById('remember-device');
     const changeEmailButton = document.getElementById('change-email');
+    const waiverDialog = document.getElementById('waiver-dialog');
+    const openWaiverButton = document.getElementById('open-waiver');
+    const closeWaiverButton = document.getElementById('close-waiver');
     const REMEMBERED_EMAIL_KEY = 'ondms-verified-email';
     const REMEMBER_DURATION_MS = 30 * 24 * 60 * 60 * 1000;
 
     let lookupEmail = '';
+
+    openWaiverButton.addEventListener('click', () => {
+      waiverDialog.showModal();
+      document.documentElement.classList.add('waiver-open');
+      document.body.classList.add('waiver-open');
+    });
+    closeWaiverButton.addEventListener('click', () => waiverDialog.close());
+    waiverDialog.addEventListener('close', () => {
+      document.documentElement.classList.remove('waiver-open');
+      document.body.classList.remove('waiver-open');
+    });
+
+    waiverDialog.addEventListener('click', (event) => {
+      if (event.target === waiverDialog) waiverDialog.close();
+    });
 
     function rememberVerifiedEmail(email) {
       try {
@@ -834,6 +956,7 @@
         (result.student.classes || []).forEach((item) => {
           const li = document.createElement('li');
           const className = String(item.className ?? item.name ?? item.date ?? 'Class');
+          if (/one-shot/i.test(className)) li.classList.add('class-card-one-shot');
 
           if (item.registered) {
             const details = document.createElement('div');
@@ -1081,6 +1204,7 @@
             status.className = 'class-status';
             li.append(details, status);
             li.classList.add('class-card-registered');
+            if (/one-shot/i.test(classResult.className)) li.classList.add('class-card-one-shot');
           } else {
             messages.push(`${classResult.className}: ${classResult.error || 'Could not sign up'}`);
             checkbox.checked = false;
@@ -1159,6 +1283,7 @@
       event.preventDefault();
       if (!form.reportValidity()) return;
 
+      let registrationSaved = false;
       const submitButtonLabel = submitButton.textContent;
       submitButton.disabled = true;
       submitButton.classList.add('is-loading');
@@ -1189,15 +1314,29 @@
         const result = await response.json();
         if (!result.success) throw new Error(result.error || 'Registration failed');
 
+        registrationSaved = true;
         form.reset();
         registrationPanel.hidden = true;
+        studentPanel.hidden = false;
+        studentTitle.textContent = 'Your Classes';
+        classList.replaceChildren();
+        venmoPanel.hidden = true;
+        studentStatus.classList.add('is-loading');
+        studentStatus.textContent = 'Registration received. Loading your classes…';
         status.dataset.state = 'success';
         status.textContent = 'Thanks! I’ll be in touch soon!';
 
         await lookUpVerifiedStudent();
+        studentStatus.classList.remove('is-loading');
+        studentStatus.textContent = 'Your classes are ready.';
       } catch (error) {
-        status.dataset.state = 'error';
-        status.textContent = 'We couldn’t send your form. Please check your connection and try again.';
+        if (registrationSaved) {
+          studentStatus.classList.remove('is-loading');
+          studentStatus.textContent = 'Registration was received, but we couldn’t load your classes. Please refresh to try again.';
+        } else {
+          status.dataset.state = 'error';
+          status.textContent = 'We couldn’t send your form. Please check your connection and try again.';
+        }
       } finally {
         submitButton.disabled = false;
         submitButton.classList.remove('is-loading');

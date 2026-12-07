@@ -130,6 +130,53 @@
       transform: translateY(-2px);
     }
 
+    .announcement-section {
+      padding-block: clamp(1.5rem, 4vw, 2.75rem);
+      border-top: 0;
+    }
+
+    .announcement-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: clamp(1.25rem, 3vw, 2rem);
+      border: 1px solid #b7c5d0;
+      border-radius: .75rem;
+      background: rgba(232, 238, 243, .92);
+      box-shadow: 0 .5rem 1.5rem rgba(44, 30, 22, .08);
+    }
+
+    .announcement-copy { max-width: 42rem; }
+
+    .announcement-snowflake {
+      width: clamp(5rem, 7vw, 7rem);
+      height: auto;
+      flex: 0 0 auto;
+    }
+
+    .announcement-kicker {
+      margin-bottom: .35rem;
+      color: #526f8a;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .announcement-title {
+      margin-bottom: .4rem;
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      line-height: 1.2;
+    }
+
+    .announcement-description {
+      margin-bottom: 0;
+      color: var(--muted-ink);
+    }
+
+    .announcement-card .button { flex: 0 0 auto; }
+
     .button:focus-visible,
     input:focus-visible,
     textarea:focus-visible {
@@ -282,6 +329,12 @@
 
     .details-copy strong {
       color: var(--ink);
+    }
+
+    .details-copy > .button {
+      display: flex;
+      width: fit-content;
+      margin: 3rem auto 0;
     }
 
     .interest-panel {
@@ -532,6 +585,15 @@
     }
 
     @media (max-width: 520px) {
+      .announcement-card {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .announcement-card .button { width: 100%; }
+
+      .announcement-snowflake { align-self: center; }
+
       .interest-fields {
         grid-template-columns: 1fr;
       }
@@ -573,9 +635,22 @@
         <p class="age-range">ON DMs</p>
         <h1 id="page-title">Weekly D&amp;D Sessions</h1>
         <p class="age-range">Ages 11–15</p>
-        <a class="button" href="#interest-form">Sign up</a>
+        <a class="button" href="signup.html">Sign up!</a>
       </div>
       <img class="cloud-art" src="assets/Cloud.webp" alt="" aria-hidden="true">
+    </section>
+
+    <section class="announcement-section" aria-labelledby="winter-announcement-title">
+      <div class="content">
+        <div class="announcement-card">
+          <img class="announcement-snowflake" src="assets/Snowflake.webp" alt="" aria-hidden="true">
+          <div class="announcement-copy">
+            <h2 class="announcement-title" id="winter-announcement-title">Winter Break One-Shot</h2>
+            <p class="announcement-description">Join me for a cozy, holiday-themed adventure over winter break. Only 5 spots available!</p>
+          </div>
+          <a class="button" href="signup.html">Register now</a>
+        </div>
+      </div>
     </section>
 
     <section class="section about-section" aria-labelledby="about-title">
@@ -616,15 +691,16 @@
       <div class="content interest-layout">
         <div class="details-copy">
           <h2 class="section-title">Details</h2>
-          <p><strong>When:</strong> Weekday after school. Let me know what days/times are best for you!</p>
+          <p><strong>When:</strong> Thursdays from 4-6pm, starting December 17th</p>
           <p><strong>Price:</strong> $30 per session</p>
           <p><strong>Location:</strong> Near SB Mission</p>
+          <a class="button" href="signup.html">Sign up!</a>
         </div>
 
         <section class="interest-panel" id="interest-form" aria-labelledby="interest-title">
           <h2 id="interest-title">Interest Form</h2>
-          <p class="interest-intro"></p>
-          <form id="interest-signup" action="https://script.google.com/macros/s/AKfycbxWZRlSPg7wUlKo7Sxw6LcJfem4KDpUR3M4iz3296xIGVSbMCUnWeUjijTeGrHGUm-V/exec" method="post" autocomplete="on">
+          <p class="interest-intro">Interested in another day, time, age group, or something else? Let me know!</p>
+          <form id="interest-signup" action="https://script.google.com/macros/s/AKfycbyV4cfVsn8fY-xhi284rDIB-sv3FIH6803qQSVGcRBEBAZSXFYKjyukuI5YNQ351DUosQ/exec" method="post" autocomplete="on">
             <div class="interest-fields">
               <div>
                 <label for="parent-name">Parent name <span class="required" aria-hidden="true">*</span></label>
@@ -639,11 +715,13 @@
                 <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
               </div>
               <fieldset class="choice-group field-wide" data-choice-name="availabilityDays">
-                <legend>Days/times that work for you (If none work, still submit, so I can update you if anything changes!)</legend>
+                <legend>When works for you?</legend>
                 <div class="choice-buttons">
                   <button class="choice-button" type="button" aria-pressed="false" data-choice-value="Mon">Mon</button>
+                  <button class="choice-button" type="button" aria-pressed="false" data-choice-value="Tue">Tue</button>
                   <button class="choice-button" type="button" aria-pressed="false" data-choice-value="Wed">Wed</button>
                   <button class="choice-button" type="button" aria-pressed="false" data-choice-value="Thu">Thu</button>
+                  <button class="choice-button" type="button" aria-pressed="false" data-choice-value="Fri">Fri</button>
                 </div>
                 <input type="hidden" name="availabilityDays" value="">
               </fieldset>
