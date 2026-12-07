@@ -153,6 +153,19 @@
       width: clamp(5rem, 7vw, 7rem);
       height: auto;
       flex: 0 0 auto;
+      transform: translate3d(0, calc(0px - min(100vh, 58rem) - 8rem), 0) rotate(-8deg);
+      opacity: 0;
+      animation: snowflake-arrive 4s linear .15s both;
+    }
+
+    @keyframes snowflake-arrive {
+      0% { transform: translate3d(0, calc(0px - min(100vh, 58rem) - 8rem), 0) rotate(-8deg); opacity: 0; }
+      20% { transform: translate3d(.7rem, calc(0px - min(80vh, 46.4rem) - 6.4rem), 0) rotate(2deg); opacity: .8; }
+      40% { transform: translate3d(1rem, calc(0px - min(60vh, 34.8rem) - 4.8rem), 0) rotate(5deg); opacity: 1; }
+      60% { transform: translate3d(-.75rem, calc(0px - min(40vh, 23.2rem) - 3.2rem), 0) rotate(-4deg); }
+      80% { transform: translate3d(.5rem, calc(0px - min(20vh, 11.6rem) - 1.6rem), 0) rotate(3deg); }
+      92% { transform: translate3d(-.2rem, calc(0px - min(8vh, 4.64rem) - .64rem), 0) rotate(-1deg); }
+      100% { transform: translate3d(0, 0, 0) rotate(0); opacity: 1; }
     }
 
     .announcement-kicker {
@@ -606,6 +619,12 @@
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
+      }
+
+      .announcement-snowflake {
+        transform: none;
+        opacity: 1;
+        animation: none;
       }
 
       .submit-button.is-loading::before {
